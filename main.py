@@ -1,5 +1,6 @@
 import pygame 
 import random
+pygame.init()
 
 
 
@@ -10,6 +11,7 @@ TITLE="PAQUETA CRISPS"
 screen=pygame.display.set_mode((WIDTH,HEIGHT))
 pygame.display.set_caption("PAQUETA CRISPS")
 run=True
+score=0
 
 
 bg=pygame.image.load(r"rcycle marathon\background.png")
@@ -72,10 +74,14 @@ for i in range(30):
 
 
 while run==True:
+
     screen.blit(bg,(0,0))
     bingroup.draw(screen)
     nonrecyclablegroup.draw(screen)
     recyclablegroup.draw(screen)
+    font=pygame.font.SysFont("arial",20)
+    text=font.render("you have  = " + str( score) + "points",True,"green")
+    screen.blit(text,(300,300))
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             run=False 
@@ -93,8 +99,18 @@ while run==True:
     if keypressed[pygame.K_d]:
         object.rect.x=object.rect.x+1
 
+    if pygame.sprite.groupcollide(bingroup,recyclablegroup,False,True):
+        score=score+2
+    if pygame.sprite.groupcollide(bingroup,nonrecyclablegroup,False,True):
+        score=score-1
+    if score>=10:
+        font=pygame.font.SysFont("arial",20)
+        gameover=font.render("YOU HAVE WON, WELL DONE!",True,"black")
+        pygame.QUIT
+        screen.blit(gameover,(300,300))
+        
+    
 
-    i
     
         
 
